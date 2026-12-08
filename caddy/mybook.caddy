@@ -15,20 +15,32 @@
 
 # Domaine canonique : apex sans "www" — cf. ADR-0016.
 thierrylacassin-auteur.fr {
+	# Commun au socle (~/infra/commun) : journal d'accès et rejet des robots.
+	# Sans effet là où ce dossier n'existe pas (développement local).
+	import /etc/caddy/commun/*.caddy
 	encode gzip zstd
 	reverse_proxy app:8080
 }
 
 www.thierrylacassin-auteur.fr {
+	# Commun au socle (~/infra/commun) : journal d'accès et rejet des robots.
+	# Sans effet là où ce dossier n'existe pas (développement local).
+	import /etc/caddy/commun/*.caddy
 	redir https://thierrylacassin-auteur.fr{uri} permanent
 }
 
 # Second nom de domaine deja pointe vers ce serveur : redirection pure vers le
 # domaine canonique, pour eviter le contenu duplique (penalite SEO).
 leblogdethierry.fr {
+	# Commun au socle (~/infra/commun) : journal d'accès et rejet des robots.
+	# Sans effet là où ce dossier n'existe pas (développement local).
+	import /etc/caddy/commun/*.caddy
 	redir https://thierrylacassin-auteur.fr{uri} permanent
 }
 
 www.leblogdethierry.fr {
+	# Commun au socle (~/infra/commun) : journal d'accès et rejet des robots.
+	# Sans effet là où ce dossier n'existe pas (développement local).
+	import /etc/caddy/commun/*.caddy
 	redir https://thierrylacassin-auteur.fr{uri} permanent
 }

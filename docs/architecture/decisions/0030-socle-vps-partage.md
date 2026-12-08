@@ -55,6 +55,14 @@ site. Le déploiement du site touche encore Caddy, mais uniquement **son
 fragment** plus un rechargement : couplage borné, sans commune mesure avec la
 recréation du conteneur SSO.
 
+**Amendement du 2026-12-08 — bloc commun du socle.** Chaque bloc de site des
+fragments commence par `import /etc/caddy/commun/*.caddy` : le socle y fournit
+le journal d'accès (`~/volumes/caddy-logs`, lu par une prison fail2ban) et le
+rejet des chemins que seuls des robots demandent (`.env`, `.git`, `*.php`…),
+avant que la requête n'atteigne l'application. L'import par motif est sans effet
+là où le dossier n'existe pas (développement local). Détail et retour arrière :
+dépôt `vps-socle` (`infra/commun/`, `infra/fail2ban/`, `admin/JOURNAL.md`).
+
 **Effet de bord notable** : on monte désormais un **répertoire** au lieu d'un
 fichier unique. Le piège de l'inode décrit dans `CLAUDE.md` — le conteneur suit
 l'inode monté, que `git pull` remplace, d'où un `Caddyfile` obsolète servi
