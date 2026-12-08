@@ -84,7 +84,8 @@
   formats acceptés : jpg/jpeg/png/webp/gif. Dépassement intercepté avant Spring
   Security par `shared.web.upload.LimiteTailleUploadFilter` (message d'erreur, pas de
   connexion coupée) et signalé dès la sélection du fichier par
-  `static/js/taille-fichier.js` ; `server.tomcat.max-swallow-size` (25 Mo) doit
+  `static/js/taille-fichier.js`, qui **compresse aussi l'image dans le navigateur**
+  (1600 px max, comme côté serveur) avant l'envoi ; `server.tomcat.max-swallow-size` (25 Mo) doit
   rester supérieur à la limite par formulaire — cf. amendement de
   [ADR-0010](decisions/0010-upload-images-stockage-local.md).
 - **Conversion WebP** systématique à l'upload, et à la volée (avec cache disque)

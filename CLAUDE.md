@@ -172,7 +172,8 @@ royaume de test — jamais le client de prod (`KEYCLOAK_ISSUER_URI`/`CLIENT_ID`/
   `@ControllerAdvice` ne la voit jamais, et sans `server.tomcat.max-swallow-size`
   suffisant Tomcat coupe la connexion (Safari : « connexion perdue »). Géré par
   `shared.web.upload.LimiteTailleUploadFilter` + `static/js/taille-fichier.js`
-  (limites 10 Mo / 20 Mo, cf. amendement d'ADR-0010, incident du 2026-12-08).
+  (limites 10 Mo / 20 Mo, compression 1600 px dans le navigateur — d'où `blob:`
+  dans la CSP `img-src` —, cf. amendement d'ADR-0010, incident du 2026-12-08).
 - **Slugs SEO** (univers/collections/livres) : générés une seule fois à la création,
   jamais recalculés lors d'une modification, pour ne pas casser un lien déjà
   indexé/partagé.

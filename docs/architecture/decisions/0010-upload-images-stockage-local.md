@@ -65,6 +65,15 @@ Tomcat coupe la connexion faute de pouvoir absorber le corps restant
 - `static/js/taille-fichier.js` bloque côté navigateur tout fichier ou formulaire
   trop lourd, dès la sélection ; les limites lui sont transmises par le serveur
   (`LimitesUpload`, attributs `data-taille-max-*` du layout) — une seule source.
+- **Compression dans le navigateur** (même script, ajoutée le même jour) : toute
+  image JPEG/PNG/WebP/HEIC de plus de 1600 px ou 1 Mo est redessinée en 1600 px
+  max (JPEG qualité 0,85, PNG conservé en PNG) et remplace l'original dans le
+  champ. Le serveur réduisant de toute façon à 1600 px (ADR-0024), le résultat
+  publié est identique, l'envoi 10 à 20 fois plus léger. GIF et formats non
+  décodables par le navigateur partent tels quels (soumis aux limites). Nécessite
+  `blob:` dans la directive CSP `img-src` (`SecurityConfig`). Vérifié sous
+  Chromium et WebKit (Playwright) : 12,5 Mo → < 1 Mo, orientation EXIF respectée ;
+  Safari iOS réel à confirmer par l'usage.
 - `GestionnaireErreursGlobal` garde son gestionnaire `MaxUploadSizeExceededException`
   comme filet de sécurité, avec le même message.
 

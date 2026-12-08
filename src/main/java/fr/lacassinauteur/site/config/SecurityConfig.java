@@ -40,7 +40,10 @@ public class SecurityConfig {
             "default-src 'self'; "
                     + "script-src 'self' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; "
                     + "style-src 'self'; "
-                    + "img-src 'self'; "
+                    // blob: : /js/taille-fichier.js charge l'image choisie par
+                    // l'utilisateur via URL.createObjectURL pour la compresser
+                    // avant l'envoi (URL locale au navigateur, jamais distante).
+                    + "img-src 'self' blob:; "
                     + "font-src 'self'; "
                     + "connect-src 'self' https://www.google.com/recaptcha/; "
                     + "frame-src https://www.google.com/recaptcha/; "
