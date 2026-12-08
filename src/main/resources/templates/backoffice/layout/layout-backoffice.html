@@ -8,8 +8,14 @@
     <link rel="stylesheet" th:href="@{/css/backoffice.css}"/>
     <script src="/js/modales.js" defer></script>
     <script src="/js/reordonner.js" defer></script>
+    <script src="/js/taille-fichier.js" defer></script>
 </head>
-<body class="min-h-screen bg-slate-50 text-slate-900 md:flex">
+<!-- Limites d'envoi de fichiers lues par /js/taille-fichier.js (source :
+     LimitesUpload, alimenté par spring.servlet.multipart.*, exposé par
+     LimitesUploadModelAttributeAdvice). -->
+<body class="min-h-screen bg-slate-50 text-slate-900 md:flex"
+      th:data-taille-max-fichier="${limitesUpload?.octetsMaxFichier}"
+      th:data-taille-max-requete="${limitesUpload?.octetsMaxRequete}">
 <div th:replace="~{backoffice/fragments/sidebar :: sidebar}"></div>
 <div class="flex min-h-screen flex-1 flex-col">
     <div th:replace="~{backoffice/fragments/topbar :: topbar}"></div>

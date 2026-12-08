@@ -169,6 +169,12 @@ Voir [package-structure.md](package-structure.md) pour l'arborescence complète.
   aucun besoin de requêtes cross-origin. Si un besoin cross-origin apparaît un jour
   (ex. widget embarquable ailleurs), il doit rester restreint à des origines
   explicitement whitelistées et faire l'objet d'un ADR dédié.
+- **Envois de fichiers et CSRF** : le `CsrfFilter` analyse le corps multipart (pour
+  lire `_csrf`) avant le `DispatcherServlet` — toute erreur levée par cette analyse
+  (taille dépassée…) échappe aux `@ControllerAdvice`. Les dépassements de taille sont
+  donc traités par un filtre placé avant Spring Security
+  (`shared.web.upload.LimiteTailleUploadFilter`, cf. amendement d'ADR-0010) ; ne pas
+  compter sur un `@ExceptionHandler` pour ce cas.
 - **Anti brute-force** sur l'authentification back-office : voir
   [ADR-0008](decisions/0008-anti-bruteforce-bucket4j.md) (Bucket4j, limitation par IP
   et par couple IP/identifiant).

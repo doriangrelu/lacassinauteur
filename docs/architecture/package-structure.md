@@ -174,7 +174,11 @@ fr.lacassinauteur.site
 │   └── web
 │       ├── GestionnaireErreursGlobal.java      (@ControllerAdvice commun)
 │       ├── ErreurController.java               (pages d'erreur 404/générique)
-│       └── ImageStatiqueController.java        (sert /images/** en WebP + cache, cf. ADR-0024)
+│       ├── ImageStatiqueController.java        (sert /images/** en WebP + cache, cf. ADR-0024)
+│       └── upload                               (limites d'envoi de fichiers, cf. amendement ADR-0010)
+│           ├── LimitesUpload.java               (source unique des limites spring.servlet.multipart.*)
+│           ├── LimiteTailleUploadFilter.java    (filtre AVANT Spring Security : dépassement → message)
+│           └── LimitesUploadModelAttributeAdvice.java (expose les limites au layout back-office)
 │
 ├── config
 │   ├── SecurityConfig.java

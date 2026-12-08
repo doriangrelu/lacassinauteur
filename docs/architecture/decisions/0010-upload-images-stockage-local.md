@@ -36,10 +36,37 @@ survive aux redéploiements de l'application.
   l'utilisateur, pour éviter tout risque de traversée de chemin ou de collision.
 - Taille max par fichier : 5 Mo (`spring.servlet.multipart.max-file-size`), avec un
   message d'erreur convivial (`shared.web.GestionnaireErreursGlobal`) plutôt qu'une
-  page d'erreur brute.
+  page d'erreur brute. **Amendé le 2026-12-08** (voir ci-dessous).
 - Remplacer une image (modifier univers/livre avec un nouveau fichier) supprime
   l'ancienne **si et seulement si** elle est gérée par ce stockage
   (`supprimerSiGere` ignore silencieusement les chemins `/images/**` du seed initial).
+
+## Amendement du 2026-12-08 — limites relevées, dépassement intercepté avant Spring Security
+
+**Incident** : Thierry n'a pas pu remplacer une couverture de livre depuis Safari
+(photo de 7,3 Mo, limite de 5 Mo) : connexion coupée, aucun message. Le message
+« convivial » prévu ci-dessus ne s'affichait **jamais** : le `CsrfFilter` de Spring
+Security lit le jeton `_csrf` via `getParameter()`, ce qui déclenche l'analyse
+multipart par Tomcat **avant** le `DispatcherServlet` ; l'exception de taille échappe
+donc au `@ControllerAdvice`, la page `/error` échoue à son tour (même analyse), et
+Tomcat coupe la connexion faute de pouvoir absorber le corps restant
+(`max-swallow-size` par défaut : 2 Mo).
+
+**Décision** :
+- Limites : **10 Mo par fichier, 20 Mo par formulaire** (deux images possibles sur
+  univers/actualité). Sans effet sur le stockage : toute image est réduite à 1600 px
+  et convertie en WebP (ADR-0024).
+- `shared.web.upload.LimiteTailleUploadFilter`, placé **avant** Spring Security,
+  provoque l'analyse multipart lui-même et, en cas de dépassement, redirige (303)
+  vers la page d'origine du back-office avec le message flash habituel
+  (`erreurFichier`) ; 413 en texte brut pour un visiteur sans session.
+- `server.tomcat.max-swallow-size: 25MB` (> limite par formulaire), pour que la
+  redirection parvienne au navigateur au lieu d'une connexion coupée.
+- `static/js/taille-fichier.js` bloque côté navigateur tout fichier ou formulaire
+  trop lourd, dès la sélection ; les limites lui sont transmises par le serveur
+  (`LimitesUpload`, attributs `data-taille-max-*` du layout) — une seule source.
+- `GestionnaireErreursGlobal` garde son gestionnaire `MaxUploadSizeExceededException`
+  comme filet de sécurité, avec le même message.
 
 ## Alternatives envisagées
 

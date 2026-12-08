@@ -79,7 +79,14 @@
 - Servi via un préfixe d'URL dédié (`/media/**` par défaut,
   `app.stockage.images.prefixe-url`), distinct des visuels du seed initial
   (`/images/**`, packagés dans le jar).
-- Taille max 5 Mo par fichier, formats acceptés : jpg/jpeg/png/webp/gif.
+- Taille max **10 Mo par fichier, 20 Mo par formulaire** (`spring.servlet.multipart.*`,
+  relevé de 5 Mo après l'incident du 2026-12-08 — photo de téléphone de 7,3 Mo),
+  formats acceptés : jpg/jpeg/png/webp/gif. Dépassement intercepté avant Spring
+  Security par `shared.web.upload.LimiteTailleUploadFilter` (message d'erreur, pas de
+  connexion coupée) et signalé dès la sélection du fichier par
+  `static/js/taille-fichier.js` ; `server.tomcat.max-swallow-size` (25 Mo) doit
+  rester supérieur à la limite par formulaire — cf. amendement de
+  [ADR-0010](decisions/0010-upload-images-stockage-local.md).
 - **Conversion WebP** systématique à l'upload, et à la volée (avec cache disque)
   pour les visuels du seed servis via `/images/**` — cf.
   [ADR-0024](decisions/0024-conversion-webp-images.md).

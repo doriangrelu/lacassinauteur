@@ -167,6 +167,12 @@ royaume de test — jamais le client de prod (`KEYCLOAK_ISSUER_URI`/`CLIENT_ID`/
   Ne jamais faire `rm -rf` sur `/data/images` lui-même (c'est le point de montage,
   *Device or resource busy*) — vider son contenu avec `find /data/images -mindepth 1
   -delete`.
+- **Upload trop volumineux** : l'exception de taille naît dans le `CsrfFilter`
+  (analyse multipart pour lire `_csrf`), avant le `DispatcherServlet` — un
+  `@ControllerAdvice` ne la voit jamais, et sans `server.tomcat.max-swallow-size`
+  suffisant Tomcat coupe la connexion (Safari : « connexion perdue »). Géré par
+  `shared.web.upload.LimiteTailleUploadFilter` + `static/js/taille-fichier.js`
+  (limites 10 Mo / 20 Mo, cf. amendement d'ADR-0010, incident du 2026-12-08).
 - **Slugs SEO** (univers/collections/livres) : générés une seule fois à la création,
   jamais recalculés lors d'une modification, pour ne pas casser un lien déjà
   indexé/partagé.

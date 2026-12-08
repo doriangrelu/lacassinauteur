@@ -13,8 +13,13 @@ spring:
     enabled: true
   servlet:
     multipart:
-      max-file-size: 5MB
-      max-request-size: 5MB
+      # Limites relues par LimitesUpload (shared.web.upload) : filtre serveur,
+      # message d'erreur et contrôle côté navigateur partagent ces deux valeurs.
+      # La taille stockée reste faible : toute image est réduite à 1600 px et
+      # convertie en WebP (CwebpConversionAdapter). 20 Mo par requête car les
+      # formulaires univers et actualité envoient deux images.
+      max-file-size: 10MB
+      max-request-size: 20MB
   security:
     oauth2:
       client:
@@ -93,6 +98,13 @@ app:
 
 server:
   port: 8080
+  tomcat:
+    # Au-delà de cette taille de corps non lu, Tomcat COUPE la connexion au lieu
+    # de répondre : le navigateur (Safari surtout) affiche alors « connexion
+    # perdue » au lieu du message d'erreur. Doit rester supérieur à
+    # max-request-size pour que la redirection de LimiteTailleUploadFilter
+    # arrive bien au navigateur (incident du 2026-12-08).
+    max-swallow-size: 25MB
 
 management:
   endpoint:

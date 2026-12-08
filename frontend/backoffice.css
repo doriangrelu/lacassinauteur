@@ -29,6 +29,12 @@
     @apply mx-auto w-full max-w-5xl flex-1 px-4 py-6 sm:px-6 md:px-10 md:py-10;
   }
 
+  /* Message d'erreur inséré sous un champ fichier par /js/taille-fichier.js
+     (classe dédiée : Tailwind ne scanne que les templates, pas le JS). */
+  .message-erreur-fichier {
+    @apply mt-2 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700;
+  }
+
   /* Boutons */
   .btn {
     @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium
